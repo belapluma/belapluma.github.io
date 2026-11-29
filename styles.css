@@ -169,38 +169,6 @@ textarea {
   color: var(--gold);
 }
 
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.pill-instagram {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.48rem 0.9rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--line-dark);
-  color: var(--ink-light);
-  text-decoration: none;
-  font-size: 0.86rem;
-  font-weight: 600;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.pill-instagram svg {
-  width: 16px;
-  height: 16px;
-  color: #f38bb8;
-}
-
-.pill-instagram:hover {
-  border-color: #f38bb8;
-  background: rgba(193, 53, 132, 0.16);
-}
-
 .burger {
   display: none;
   flex-direction: column;
@@ -232,7 +200,6 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  margin-bottom: 1rem;
 }
 
 .nav-drawer nav a {
@@ -243,10 +210,9 @@ textarea {
   border-bottom: 1px solid var(--line-dark);
 }
 
-.nav-drawer-cta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
+.nav-drawer nav a:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 /* ---------------- Buttons ---------------- */
@@ -269,11 +235,6 @@ textarea {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
-}
-
-.btn-compact {
-  padding: 0.5rem 1rem;
-  font-size: 0.86rem;
 }
 
 .btn-lg {
@@ -303,17 +264,6 @@ textarea {
 .btn-gold:hover {
   background: #e7be70;
   transform: translateY(-1px);
-}
-
-.btn-gold-outline {
-  background: transparent;
-  color: var(--gold);
-  border-color: var(--gold-border);
-}
-
-.btn-gold-outline:hover {
-  background: var(--gold-soft);
-  border-color: var(--gold);
 }
 
 .btn-dark {
@@ -512,7 +462,7 @@ h3 {
   color: var(--ink-light-muted);
 }
 
-/* ---------------- 2. Galinhas Disponíveis (3-Column Modern Gallery) ---------------- */
+/* ---------------- 2. Raças Disponíveis (3-Column Modern Gallery) ---------------- */
 .breeds-section {
   padding: clamp(3.5rem, 6vw, 5.5rem) 0;
   background: var(--bg-snow);
@@ -988,9 +938,7 @@ h3 {
 
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1020px) {
-  .nav-links,
-  .topbar-actions .pill-instagram,
-  .topbar-actions .btn-gold-outline {
+  .nav-links {
     display: none;
   }
 

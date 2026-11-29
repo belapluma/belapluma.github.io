@@ -94,9 +94,9 @@
         parts.push(`Meu nome é ${name}.`);
       }
       if (breed === 'Geral') {
-        parts.push('Gostaria de tirar dúvidas e conhecer as aves disponíveis.');
+        parts.push('Gostaria de tirar dúvidas e conhecer os ovos disponíveis.');
       } else {
-        parts.push(`Tenho interesse na raça: ${breed}.`);
+        parts.push(`Tenho interesse em ovos disponíveis da raça: ${breed}.`);
       }
       if (message) {
         parts.push(`Mensagem: ${message}`);
