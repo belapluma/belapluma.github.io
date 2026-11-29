@@ -94,12 +94,12 @@
         parts.push(`Meu nome é ${name}.`);
       }
       if (breed === 'Geral') {
-        parts.push('Gostaria de tirar dúvidas e conhecer os ovos disponíveis.');
+        parts.push('Gostaria de tirar dúvidas sobre os ovos disponíveis.');
       } else {
-        parts.push(`Tenho interesse em ovos disponíveis da raça: ${breed}.`);
+        parts.push(`Tenho interesse em ovos disponíveis da raça ${breed}.`);
       }
       if (message) {
-        parts.push(`Mensagem: ${message}`);
+        parts.push(message);
       }
 
       const url = buildWhatsAppUrl(parts.join(' '));
@@ -107,7 +107,7 @@
 
       feedback.innerHTML = '';
       feedback.append(
-        document.createTextNode('Redirecionando para o WhatsApp (+55 16 99766-0580). Caso não tenha aberto automaticamente, ')
+        document.createTextNode('Redirecionando para o WhatsApp no número +55 16 99766-0580. Caso não tenha aberto automaticamente, ')
       );
 
       const fallback = document.createElement('a');
