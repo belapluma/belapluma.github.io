@@ -778,7 +778,7 @@ h3 {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 2rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .contact-main {
@@ -864,14 +864,17 @@ h3 {
 .contact-side {
   display: flex;
   flex-direction: column;
-  gap: 1.35rem;
 }
 
 .ig-showcase-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   background: linear-gradient(155deg, #2a1826, #1a241e);
   border: 1px solid rgba(243, 139, 184, 0.35);
   border-radius: 22px;
-  padding: 1.75rem;
+  padding: clamp(1.75rem, 3.5vw, 2.25rem);
 }
 
 .ig-badge {
@@ -891,54 +894,6 @@ h3 {
   margin: 0 0 1.25rem;
   color: var(--ink-light-muted);
   font-size: 0.95rem;
-}
-
-.info-box {
-  background: var(--bg-forest-card);
-  border: 1px solid var(--line-dark);
-  border-radius: 22px;
-  padding: 1.65rem;
-}
-
-.info-list {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.info-list > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding-bottom: 0.7rem;
-  border-bottom: 1px solid var(--line-dark);
-}
-
-.info-list > div:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.info-list dt {
-  font-size: 0.85rem;
-  color: var(--ink-light-muted);
-}
-
-.info-list dd {
-  margin: 0;
-  font-weight: 600;
-  color: var(--ink-light);
-}
-
-.info-list a {
-  text-decoration: none;
-  color: var(--gold);
-}
-
-.info-list a:hover {
-  text-decoration: underline;
 }
 
 /* ---------------- Footer ---------------- */
@@ -1060,10 +1015,5 @@ h3 {
   .values-grid,
   .composer-row {
     grid-template-columns: 1fr;
-  }
-
-  .info-list > div {
-    flex-direction: column;
-    gap: 0.2rem;
   }
 }
