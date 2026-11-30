@@ -123,4 +123,128 @@
       feedback.hidden = false;
     });
   }
+
+  /* ---------------- Work Gallery Carousel & Lightbox ---------------- */
+  const galleryTrack = document.getElementById('gallery-track');
+  const galleryPrev = document.getElementById('gallery-prev');
+  const galleryNext = document.getElementById('gallery-next');
+  const galleryProgressBar = document.getElementById('gallery-progress-bar');
+
+  if (galleryTrack) {
+    const slides = Array.from(galleryTrack.querySelectorAll('.gallery-slide'));
+    const total = slides.length;
+
+    const getStepWidth = () => {
+      if (slides.length < 2) {
+        return galleryTrack.clientWidth;
+      }
+      return slides[1].offsetLeft - slides[0].offsetLeft;
+    };
+
+    const updateCarouselUI = () => {
+      const maxScroll = Math.max(0, galleryTrack.scrollWidth - galleryTrack.clientWidth);
+      const progress = maxScroll > 0
+        ? Math.min(100, Math.max(100 / total, (galleryTrack.scrollLeft / maxScroll) * 100))
+        : 100;
+
+      if (galleryProgressBar) {
+        galleryProgressBar.style.width = `${progress}%`;
+      }
+      if (galleryPrev) {
+        galleryPrev.disabled = galleryTrack.scrollLeft <= 2;
+      }
+      if (galleryNext) {
+        galleryNext.disabled = galleryTrack.scrollLeft >= maxScroll - 2;
+      }
+    };
+
+    let rafId = null;
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        updateCarouselUI();
+      });
+    };
+
+    const scrollByStep = (direction) => {
+      const step = getStepWidth();
+      galleryTrack.scrollBy({ left: direction * step, behavior: 'smooth' });
+    };
+
+    if (galleryPrev) {
+      galleryPrev.addEventListener('click', () => scrollByStep(-1));
+    }
+    if (galleryNext) {
+      galleryNext.addEventListener('click', () => scrollByStep(1));
+    }
+
+    galleryTrack.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+
+    galleryTrack.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        scrollByStep(1);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        scrollByStep(-1);
+      }
+    });
+
+    updateCarouselUI();
+
+    /* Lightbox */
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+
+    if (lightbox && lightboxImg) {
+      let activeIndex = 0;
+
+      const showLightboxImage = (index) => {
+        activeIndex = (index + total) % total;
+        const img = slides[activeIndex].querySelector('img');
+        if (img) {
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt;
+        }
+      };
+
+      slides.forEach((slide, index) => {
+        slide.addEventListener('click', () => {
+          showLightboxImage(index);
+          lightbox.showModal();
+        });
+      });
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener('click', () => lightbox.close());
+      }
+      if (lightboxPrev) {
+        lightboxPrev.addEventListener('click', () => showLightboxImage(activeIndex - 1));
+      }
+      if (lightboxNext) {
+        lightboxNext.addEventListener('click', () => showLightboxImage(activeIndex + 1));
+      }
+
+      lightbox.addEventListener('click', (event) => {
+        if (event.target === lightbox) {
+          lightbox.close();
+        }
+      });
+
+      lightbox.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          showLightboxImage(activeIndex + 1);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          showLightboxImage(activeIndex - 1);
+        }
+      });
+    }
+  }
 })();
